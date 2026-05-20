@@ -1,112 +1,812 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CJPUP - Governance Blueprint</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cockroach Janta Party (CJP) | National Constitutional & Manifesto Blueprint</title>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <style>
+        /* Themes and Colors extracted from official design specifications */
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #070707;
+            --bg-card: #111111;
+            --bg-card-hover: #161616;
+            --accent: #00ff66;
+            --accent-muted: rgba(0, 255, 102, 0.1);
+            --accent-glow: rgba(0, 255, 102, 0.25);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border: #222222;
+            --border-hover: #333333;
+            --danger: #ff3333;
+            --danger-bg: rgba(255, 51, 51, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .accent-text { color: var(--accent); }
+        .text-center { text-align: center; }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero / Header Section */
+        header {
+            padding: 180px 0 90px 0;
+            background: radial-gradient(circle at 50% 35%, #0f1a12 0%, var(--bg-primary) 75%);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+        .badge {
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px var(--accent-glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Disclaimer Styling */
+        .disclaimer-wrapper {
+            margin: 2rem 0;
+        }
+        .disclaimer-card {
+            background: rgba(255, 170, 0, 0.02);
+            border: 1px solid rgba(255, 170, 0, 0.2);
+            padding: 1.75rem;
+            border-radius: 8px;
+            color: #f0a050;
+            font-size: 0.95rem;
+        }
+        .disclaimer-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #ffb84d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Layout Grid and Sections */
+        section {
+            padding: 90px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+        }
+
+        /* Card Elements */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2.25rem;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 102, 0.02);
+        }
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+        .card h4 {
+            font-size: 1.05rem;
+            margin: 1.5rem 0 0.5rem 0;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card h4:first-of-type {
+            margin-top: 0;
+        }
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* Standardized List Layouts */
+        ul {
+            list-style: none;
+        }
+        li {
+            margin-bottom: 0.65rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        li strong {
+            color: var(--text-main);
+        }
+        li svg {
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        /* Badges / Pill Matrices */
+        .pill-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+        .pill {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.9rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+        .pill:hover {
+            border-color: var(--accent);
+            background: var(--accent-muted);
+        }
+
+        /* Danger/Prohibited Lists */
+        .prohibited-card {
+            border-left: 3px solid var(--danger);
+        }
+        .prohibited-card:hover {
+            border-color: var(--danger);
+        }
+        .prohibited-list li svg {
+            color: var(--danger);
+        }
+
+        /* Timeline Flow Mechanics */
+        .timeline-container {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        .timeline-block {
+            padding: 15px 40px;
+            position: relative;
+            width: 50%;
+        }
+        .timeline-block::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            right: -7px;
+            background-color: var(--bg-primary);
+            border: 2px solid var(--accent);
+            top: 22px;
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        .left-block { left: 0; text-align: right; }
+        .right-block { left: 50%; }
+        .right-block::after { left: -7px; }
+        .timeline-box {
+            padding: 1.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+        .left-block .timeline-box h3 {
+            display: flex;
+            flex-direction: row-reverse;
+            gap: 0.5rem;
+        }
+
+        /* External Link Action Segment */
+        .action-banner {
+            background: linear-gradient(145deg, #050d08 0%, var(--bg-card) 100%);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 3.5rem;
+            text-align: center;
+            margin: 4rem 0;
+            box-shadow: 0 0 40px rgba(0, 255, 102, 0.03);
+        }
+        .action-banner h2 {
+            font-size: 2.25rem;
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+        }
+        .action-banner p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.05rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--accent);
+            color: #000000;
+            padding: 0.95rem 2.25rem;
+            font-weight: 700;
+            border-radius: 4px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.95;
+            transform: scale(1.01);
+        }
+
+        /* Footer Specification */
+        footer {
+            background: #040404;
+            padding: 4rem 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            line-height: 1.7;
+        }
+        .footer-logo {
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            header h1 { font-size: 2.5rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .timeline-container::after { left: 30px; }
+            .timeline-block { width: 100%; padding-left: 60px; padding-right: 20px; }
+            .timeline-block.left-block { text-align: left; left: 0; }
+            .timeline-block::after { left: 23px !important; }
+            .left-block .timeline-box h3 { flex-direction: row; }
+            .nav-links { display: none; }
+        }
+    </style>
 </head>
 <body>
-  <header class="hero">
+
     <nav>
-      <h1>CJPUP</h1>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#vision">Vision</a></li>
-        <li><a href="#reforms">Reforms</a></li>
-        <li><a href="#governance">Governance</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+        <div class="container nav-container">
+            <div class="logo-box">
+                <i data-lucide="shield" class="accent-text" size="22"></i>
+                <span>CJP <span class="accent-text">India</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#identity">Philosophy</a>
+                <a href="#membership">Membership</a>
+                <a href="#transparency">Transparency</a>
+                <a href="#governance">Governance Mission</a>
+                <a href="#roadmap">Roadmap</a>
+            </div>
+        </div>
     </nav>
 
-    <div class="hero-content">
-      <h2>Transparent Governance. Technology Driven Future.</h2>
-      <p>
-        Cockroach Janta Party Uttar Pradesh (CJPUP) governance blueprint focused on transparency,
-        meritocracy, public accountability, digital governance, and development.
-      </p>
-      <a class="btn" href="manifesto.pdf" download>Download Manifesto PDF</a>
-    </div>
-  </header>
+    <header>
+        <div class="container">
+            <div class="badge">
+                <i data-lucide="activity" size="14"></i> Official Manifesto Blueprint
+            </div>
+            <h1>Cockroach Janta Party<br><span class="accent-text">National Constitutional Document</span></h1>
+            <p>A comprehensive administrative and political strategy framework dedicated to transforming democratic accountability, optimization of youth execution networks, and the elimination of corruption through systemic code and technological administration.</p>
+        </div>
+    </header>
 
-  <section id="about" class="section">
-    <h2>About CJPUP</h2>
-    <p>
-      CJPUP is a governance reform movement focused on transparent administration,
-      anti-corruption systems, digital public infrastructure, education reform,
-      healthcare modernization, employment generation, and environmental protection.
-    </p>
-  </section>
+    <main class="container">
 
-  <section id="vision" class="section alt">
-    <h2>Vision & Mission</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Transparency</h3>
-        <p>Public dashboards, open governance systems, and accountable administration.</p>
-      </div>
-      <div class="card">
-        <h3>Employment</h3>
-        <p>Transparent recruitment, industrial development, and startup support.</p>
-      </div>
-      <div class="card">
-        <h3>Education</h3>
-        <p>Modern classrooms, digital learning, research culture, and innovation.</p>
-      </div>
-      <div class="card">
-        <h3>Healthcare</h3>
-        <p>Affordable healthcare, upgraded hospitals, emergency systems, and telemedicine.</p>
-      </div>
-    </div>
-  </section>
+        <div class="disclaimer-wrapper">
+            <div class="disclaimer-card">
+                <h3><i data-lucide="alert-triangle"></i> Disclaimer and Constitutional Position</h3>
+                <p>This document is a democratic political and governance blueprint intended to operate strictly under the <strong>Constitution of India</strong>, parliamentary democracy, judicial review, fundamental rights, the rule of law, and peaceful democratic processes.</p>
+                <p style="margin-top: 0.5rem; font-weight: 500;">All proposed enforcement mechanisms must function only through lawful constitutional systems, evidence-based investigation, judicial oversight, and due process.</p>
+            </div>
+        </div>
 
-  <section id="reforms" class="section">
-    <h2>Core Reforms</h2>
-    <ul class="features">
-      <li>Digital governance systems</li>
-      <li>Anti-corruption analytics</li>
-      <li>Transparent recruitment</li>
-      <li>Environmental protection</li>
-      <li>AI-assisted administration</li>
-      <li>Public accountability dashboards</li>
-      <li>Technology-driven education</li>
-      <li>Healthcare modernization</li>
-    </ul>
-  </section>
+        <section id="identity">
+            <h2 class="section-title"><i data-lucide="fingerprint" class="accent-text"></i> Identity & Core Philosophy</h2>
+            
+            <div class="grid-3" style="margin-bottom: 2rem;">
+                <div class="card">
+                    <h3><i data-lucide="target" class="accent-text"></i> National Objective</h3>
+                    <p>To systematically engineer and construct a:</p>
+                    <ul>
+                        <li><i data-lucide="check" class="accent-text" size="16"></i> Transparent democracy</li>
+                        <li><i data-lucide="check" class="accent-text" size="16"></i> Corruption-resistant governance</li>
+                        <li><i data-lucide="check" class="accent-text" size="16"></i> Merit-based political structure</li>
+                        <li><i data-lucide="check" class="accent-text" size="16"></i> Technology-driven administration</li>
+                        <li><i data-lucide="check" class="accent-text" size="16"></i> Environmentally sustainable economy</li>
+                        <li><i data-lucide="check" class="accent-text" size="16"></i> High-employment innovation nation</li>
+                        <li><i data-lucide="check" class="accent-text" size="16"></i> Accountable institutional framework</li>
+                    </ul>
+                </div>
 
-  <section id="governance" class="section alt">
-    <h2>Governance Blueprint</h2>
-    <p>
-      The governance model emphasizes constitutional systems, rule of law,
-      transparency, technology integration, and measurable public welfare outcomes.
-    </p>
+                <div class="card">
+                    <h3><i data-lucide="compass" class="accent-text"></i> Party Philosophy</h3>
+                    <ul>
+                        <li><i data-lucide="chevron-right" size="16"></i> Public office is public responsibility.</li>
+                        <li><i data-lucide="chevron-right" size="16"></i> Governance should be transparent.</li>
+                        <li><i data-lucide="chevron-right" size="16"></i> Ministries led by domain-capable experts.</li>
+                        <li><i data-lucide="chevron-right" size="16"></i> Politics focused on measurable execution.</li>
+                        <li><i data-lucide="chevron-right" size="16"></i> Youth must lead operational politics.</li>
+                        <li><i data-lucide="chevron-right" size="16"></i> Dynastic chains weaken democracy.</li>
+                        <li><i data-lucide="chevron-right" size="16"></i> Technology reduces corruption pathways.</li>
+                        <li><i data-lucide="chevron-right" size="16"></i> Institutions must outlast individuals.</li>
+                    </ul>
+                </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>Law & Order</h3>
-        <p>Digital FIR systems, evidence-based policing, and complaint tracking.</p>
-      </div>
+                <div class="card">
+                    <h3><i data-lucide="layers" class="accent-text"></i> Foundational Principles</h3>
+                    <p>The core values balancing every functional policy node of the CJP framework:</p>
+                    <div class="pill-flex">
+                        <span class="pill">Constitutional Governance</span>
+                        <span class="pill">Transparency</span>
+                        <span class="pill">Meritocracy</span>
+                        <span class="pill">Anti-nepotism</span>
+                        <span class="pill">Anti-corruption</span>
+                        <span class="pill">Public Accountability</span>
+                        <span class="pill">Scientific Thinking</span>
+                        <span class="pill">Technology Governance</span>
+                        <span class="pill">Equal Opportunity</span>
+                        <span class="pill">Eco-Sustainability</span>
+                        <span class="pill">Decentralization</span>
+                        <span class="pill">Responsible Democracy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-      <div class="card">
-        <h3>Environment</h3>
-        <p>River restoration, pollution monitoring, and ecological protection systems.</p>
-      </div>
+        <section id="membership">
+            <h2 class="section-title"><i data-lucide="users" class="accent-text"></i> Membership Architecture</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3><i data-lucide="user-check" class="accent-text"></i> Active Membership Standards</h3>
+                    
+                    <h4>Operational Age Constraints</h4>
+                    <ul>
+                        <li><i data-lucide="calendar" size="16"></i> <strong>Minimum Qualification Entry:</strong> 20 Years</li>
+                        <li><i data-lucide="calendar" size="16"></i> <strong>Maximum Active Operational Age:</strong> 40 Years</li>
+                        <li><i data-lucide="info" size="16"></i> <strong>Post-40 Transition:</strong> Members automatically migrate to Senior Advisory or Guiding brackets to mentor upcoming leadership layers.</li>
+                        <li><i data-lucide="info" size="16"></i> <strong>Educational Requirements:</strong> Active members must carry verified academic credentials, complete systemic party training, and master constitutional frameworks alongside public administration fundamentals.</li>
+                    </ul>
+                </div>
 
-      <div class="card">
-        <h3>Infrastructure</h3>
-        <p>Road quality monitoring, smart transport, and transparent contractor systems.</p>
-      </div>
-    </div>
-  </section>
+                <div class="card prohibited-card">
+                    <h3><i data-lucide="alert-octagon" style="color:var(--danger)"></i> Restrictions </h3>
+                    
+                    <h4>Operational Blacklists</h4>
+                    <ul class="prohibited-list" style="margin-bottom: 1.5rem;">
+                        <li><i data-lucide="ban" size="16"></i> Members must not hold active operational government positions.</li>
+                        <li><i data-lucide="ban" size="16"></i> Prohibited from maintaining memberships in external political parties.</li>
+                        <li><i data-lucide="ban" size="16"></i> Prohibited from conducting covert activities for external political interest groups.</li>
+                        <li><i data-lucide="ban" size="16"></i> Severe legal, ethical and party expulsion consequences for misusing party positioning for private capital gains.</li>
+                    </ul>
+                    <p>Total structural prohibition on dynastic succession chains, reserved leadership assignments for relatives, family influence networks, and inherited political control vectors.</p>
+                    <p style="color: var(--text-main); font-weight: 600; margin-top: 0.5rem;">Every unit member must join independently, qualify independently, and rise strictly via transparent internal evaluation channels.</p>
+                </div>
+            </div>
+        </section>
 
-  <section id="contact" class="section">
-    <h2>Contact</h2>
-    <p>Email: info@cjpup.org</p>
-    <p>Website prepared for manifesto presentation and public transparency initiatives.</p>
-  </section>
+        <section id="transparency">
+            <h2 class="section-title"><i data-lucide="eye" class="accent-text"></i> Internal Democracy & Transparency Policy</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3><i data-lucide="vote" class="accent-text"></i> Democratic System</h3>
+                    <p>Prior to any institutional election cycle, the party locks candidate selection behind mandatory pipelines:</p>
+                    <ul>
+                        <li><i data-lucide="cpu" size="16"></i> Digital internal elections</li>
+                        <li><i data-lucide="users" size="16"></i> Public candidate evaluation</li>
+                        <li><i data-lucide="messages-square" size="16"></i> Rigorous policy debates</li>
+                        <li><i data-lucide="file-text" size="16"></i> Internal manifesto review</li>
+                    </ul>
+                    <h4>Leadership Rotation</h4>
+                    <p>Prohibition of permanent presidents, chairpersons, supreme leaders, or organizational controllers. Every assignment operates with a fixed tenure, public evaluation cycles, and structural recall options.</p>
+                </div>
 
-  <footer>
-    <p>© 2026 CJPUP. All Rights Reserved.</p>
-  </footer>
+                <div class="card">
+                    <h3><i data-lucide="database" class="accent-text"></i> Open Dashboards</h3>
+                    <p>Mandatory digital dashboards enforce permanent public readability for operational nodes:</p>
+                    <ul>
+                        <li><i data-lucide="activity" size="16"></i> Internal structural voting loops</li>
+                        <li><i data-lucide="activity" size="16"></i> Active policy discussions</li>
+                        <li><i data-lucide="activity" size="16"></i> Manifesto drafting iterations</li>
+                        <li><i data-lucide="activity" size="16"></i> Financial and funding ledger logs</li>
+                        <li><i data-lucide="activity" size="16"></i> Ministry performance indicators</li>
+                        <li><i data-lucide="activity" size="16"></i> Project implementation track lines</li>
+                    </ul>
+                </div>
+
+                <div class="card prohibited-card">
+                    <h3><i data-lucide="dollar-sign" style="color:var(--danger)"></i> Funding & Training Rules</h3>
+                    <h4>Prohibited Dark Funding</h4>
+                    <ul class="prohibited-list" style="margin-bottom: 1rem;">
+                        <li><i data-lucide="x-circle" size="16"></i> Black money & untraceable cash assets</li>
+                        <li><i data-lucide="x-circle" size="16"></i> Illegal foreign funding vectors</li>
+                        <li><i data-lucide="x-circle" size="16"></i> Corporate capture capture financing</li>
+                        <li><i data-lucide="x-circle" size="16"></i> Bribery or quid pro quo channels</li>
+                    </ul>
+                    <h4>Allowed Capital Sourcing</h4>
+                    <p>Strict reliance on legally compliant, fully transparent digital micro-contributions. Every transaction is made publicly visible, digitally traceable, and integrated into audit indices.</p>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 2rem;">
+                <div class="card prohibited-card">
+                    <h3><i data-lucide="volume-X" style="color:var(--danger)"></i> Prohibited Campaign Methods</h3>
+                    <ul class="prohibited-list">
+                        <li><i data-lucide="minus-circle" size="16"></i> Massive resource-heavy public rallies</li>
+                        <li><i data-lucide="minus-circle" size="16"></i> Poster pollution and chemical environment visual waste</li>
+                        <li><i data-lucide="minus-circle" size="16"></i> Paid crowds or synthetic population generation</li>
+                        <li><i data-lucide="minus-circle" size="16"></i> Emotional propaganda or polarizing non-measurable tactics</li>
+                        <li><i data-lucide="minus-circle" size="16"></i> Loudspeaker-based urban noise disturbance campaigns</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i data-lucide="globe" class="accent-text"></i> Allowed Campaign System</h3>
+                    <ul>
+                        <li><i data-lucide="check-circle" size="16"></i> Decentralized digital campaigning & targeted networking</li>
+                        <li><i data-lucide="check-circle" size="16"></i> Publicly broadcast live stream policy deconstructions</li>
+                        <li><i data-lucide="check-circle" size="16"></i> Fact-checked online interactive debates</li>
+                        <li><i data-lucide="check-circle" size="16"></i> Structural ministry roadmap presentations</li>
+                        <li><i data-lucide="check-circle" size="16"></i> Analytical, open data-driven public communication channels</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="rules">
+            <h2 class="section-title"><i data-lucide="file-check" class="accent-text"></i> Candidate Framework & Term Limits</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3><i data-lucide="clipboard-list" class="accent-text"></i> Disclosure Commitments</h3>
+                    <p>Every prospective electoral candidate must transparently publish an audit bundle containing:</p>
+                    <div class="pill-flex" style="margin-bottom: 1.5rem;">
+                        <span class="pill">Educational Qualifications</span>
+                        <span class="pill">Professional Experience</span>
+                        <span class="pill">Financial Declarations</span>
+                        <span class="pill">Ministry Preferences</span>
+                        <span class="pill">Ministry Roadmap Plan</span>
+                        <span class="pill">Budget Allocations</span>
+                        <span class="pill">Public Benefit Projections</span>
+                        <span class="pill">Implementation Timelines</span>
+                        <span class="pill">Accountability Commitment</span>
+                        <span class="pill">Constituency Maps</span>
+                    </div>
+                    <h4>Ministry Eligibility System</h4>
+                    <p>Any individual applying for ministry assignments must prove matching domain competence and work symmetrically with specialized advisory panels while submitting strict execution roadmaps.</p>
+                </div>
+
+                <div class="card">
+                    <h3><i data-lucide="refresh-cw" class="accent-text"></i> Representative Restrictions</h3>
+                    <ul>
+                        <li><i data-lucide="lock" size="16"></i> <strong>Strict One-Term Limit:</strong> Representatives can serve only one direct elected operational cycle; immediate consecutive contest runs are forbidden.</li>
+                        <li><i data-lucide="git-direction" size="16"></i> <strong>Minister Rotation Constraint:</strong> Ministers cannot repeat the exact assignment portfolio during sequential cycles, ensuring circulating perspective flows.</li>
+                        <li><i data-lucide="bar-chart-3" size="16"></i> <strong>Execution Accountability:</strong> Mandatory submission of public quarterly progress audits detailing structural project delays, system failures, and updated implementation indices.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="governance">
+            <h2 class="section-title"><i data-lucide="gantt-chart" class="accent-text"></i> National Transformation Missions</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3><i data-lucide="briefcase" class="accent-text"></i> Recruitment Transparency Mission</h3>
+                    <p>Systemic transformation designed to resolve central vacancy bottlenecks, prevent fraud, and secure fair opportunity access.</p>
+                    <ul>
+                        <li><i data-lucide="monitor" size="16"></i> <strong>Central Vacancy Index:</strong> Real-time live open status dashboard tracking every open government profile.</li>
+                        <li><i data-lucide="calendar-days" size="16"></i> <strong>Annual Execution Calendar:</strong> Locked schedules ensuring predictable examination dates.</li>
+                        <li><i data-lucide="shield-alert" size="16"></i> <strong>AI Examination Systems:</strong> Advanced digital security and AI detection pipelines targeting examination leaks and systemic fraud.</li>
+                        <li><i data-lucide="alert-circle" size="16"></i> <strong>Fraud Liability Rule:</strong> Mandatory internal investigation triggers, instantaneous official suspension pending deep analysis, and criminal enforcement pathways if corruption matches verification thresholds.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><i data-lucide="school" class="accent-text"></i> Education Transformation Mission</h3>
+                    <h4>Primary Infrastructure Metrics</h4>
+                    <p>Universal literacy plans tracking fundamental mathematics, scientific thinking, and core digital competencies. Every government school must reach verified physical baseline indices:</p>
+                    <div class="pill-flex" style="margin-bottom: 1rem;">
+                        <span class="pill">Optimized Classrooms</span><span class="pill">Clean Sanitation Toilets</span>
+                        <span class="pill">Grid Electricity</span><span class="pill">Broadband Internet</span>
+                        <span class="pill">Science Labs</span><span class="pill">Sports Infrastructure</span>
+                        <span class="pill">Digital Systems</span>
+                    </div>
+                    <h4>Secondary & Higher Tracks</h4>
+                    <p>Integrating algorithmic coding modules, career orientation tracks, and AI-assisted personalized learning architectures. Higher education tracks prioritize localized research ecosystems, technological incubators, and corporate synthesis hubs.</p>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Private Education Accountability:</strong> Legal, verified regulatory auditing of fee structures, infrastructure specifications, and anti-exploitation guidelines.</p>
+                </div>
+
+                <div class="card">
+                    <h3><i data-lucide="heart-pulse" class="accent-text"></i> Healthcare Transformation Mission</h3>
+                    <h4>Public Healthcare Infrastructure Upgrades</h4>
+                    <p>Prioritizing modernization of Primary Health Centers (PHCs), Community Health Centers (CHCs), District Medical Networks, and advanced clinical research colleges.</p>
+                    <ul>
+                        <li><i data-lucide="plus" size="16"></i> Tracking optimization across patient bed capacities and lab networks.</li>
+                        <li><i data-lucide="plus" size="16"></i> Guaranteed decentralized distribution lines for critical pharmaceuticals.</li>
+                        <li><i data-lucide="plus" size="16"></i> Rural doctor integration frameworks utilizing remote telemedicine tools.</li>
+                    </ul>
+                    <h4>Private Healthcare Regulation</h4>
+                    <p>Strong, lawful accountability pathways tracking pricing structures, medical negligence parameters, diagnostic processing systems, and artificial inflation practices.</p>
+                </div>
+
+                <div class="card">
+                    <h3><i data-lucide="trees" class="accent-text"></i> Ecological & Environmental Framework</h3>
+                    <p>Structural monitoring applied to protected geographical frameworks: Rivers, Forests, Mountain Belts, Wetlands, Coastlines, and National Wildlife Parks.</p>
+                    <ul>
+                        <li><i data-lucide="droplet" size="16"></i> <strong>Action Parameters:</strong> Comprehensive multi-river restoration programs, high-capacity urban sewage processing systems, industrial chemical monitoring, air quality sensor arrays, and active reforestation.</li>
+                        <li><i data-lucide="gavel" size="16"></i> <strong>Enforcement Metrics:</strong> Immediate lawful prosecution under due process against illegal toxicity dumping, chemical discharge, non-permissive logging, and general industrial ecocide.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 2rem;">
+                <div class="card">
+                    <h3><i data-lucide="tractor" class="accent-text"></i> Agriculture Modernization</h3>
+                    <p>Enhancing rural output resilience via modern macro irrigation, crop rotation algorithms, and localized agri-tech integration.</p>
+                    <ul>
+                        <li><i data-lucide="cpu" size="14"></i> AI crop disease monitoring arrays</li>
+                        <li><i data-lucide="bar-chart" size="14"></i> Digital transparent Mandi indices</li>
+                        <li><i data-lucide="cloud-rain" size="14"></i> Weather and analytics modeling</li>
+                        <li><i data-lucide="droplet" size="14"></i> Automated micro-irrigation systems</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><i data-lucide="building" class="accent-text"></i> Regional Development Modules</h3>
+                    <h4>Smart Village Paradigm</h4>
+                    <p>Equipping every rural administrative unit with centralized digital grievance access, open infrastructure spend trackers, and community internet infrastructure.</p>
+                    <h4>Urban Engineering Priorities</h4>
+                    <p>Automated sub-surface drainage upgrades, synchronized transit grids, ecological waste sorting facilities, and tracking frameworks monitoring municipal contractors.</p>
+                </div>
+            </div>
+
+            <div class="grid-1" style="margin-top: 2rem;">
+                <div class="card" style="border-left: 4px solid var(--accent);">
+                    <h3><i data-lucide="scale" class="accent-text"></i> Crime and Justice Reform </h3>
+                    <p style="margin-bottom: 1.5rem;">CJP's structural roadmap to achieve faster FIR logging, strict accountability, automated evidence preservation, and rapid-response societal security blueprints operating fully within the boundaries of due process and constitutional mandates.</p>
+                    
+                    <div class="grid-2" style="gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <h4><i data-lucide="venus" size="16"></i> Comprehensive Women's Safety Infrastructure</h4>
+                            <p>Moving from reactive measures to preventive and hyper-efficient institutional tech deployment:</p>
+                            <ul>
+                                <li><i data-lucide="shield-check" size="14"></i> <strong>Safe Transit Matrix:</strong> Mandatory IoT emergency panic buttons and real-time live GPS telemetry integrated into all forms of public and commercial mass transport.</li>
+                                <li><i data-lucide="shield-alert" size="14"></i> <strong>Rapid Response Protocols:</strong> Setting up localized, dedicated all-women police wings backed by specialized technical dispatch units for zero-delay response.</li>
+                                <li><i data-lucide="building-2" size="14"></i> <strong>Workplace Enforcement Dashboards:</strong> Digital compliance tracking for internal complaints committees across all major corporate and industrial sectors, backed by transparent reporting metrics.</li>
+                                <li><i data-lucide="help-circle" size="14"></i> <strong>Comprehensive Legal Aid Network:</strong> State-funded, readily accessible specialized legal counseling cells to guide victims through investigation and trial loops seamlessly.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4><i data-lucide="baby" size="16"></i> Targeted Child Safety Protocols</h4>
+                            <p>Absolute priority frameworks for tracking, shielding, and rapidly addressing issues regarding minors:</p>
+                            <ul>
+                                <li><i data-lucide="fingerprint" size="14"></i> <strong>Anti-Trafficking Tracking Network:</strong> Inter-state digital verification hubs linking transit portals (railways, highways, and airport networks) with centralized biometric missing person repositories.</li>
+                                <li><i data-lucide="monitor-x" size="14"></i> <strong>Cyber-Exploitation Taskforce:</strong> Specialized automated digital threat detection cells working to flag, dismantle, and legally prosecute sources of predatory behavior online.</li>
+                                <li><i data-lucide="heart" size="14"></i> <strong>Institutional Safety Audits:</strong> Standardized structural evaluations regarding background checks, infrastructure safety, and transparent feedback channels for all educational and recreational child facilities.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="gap: 1.5rem;">
+                        <div>
+                            <h4><i data-lucide="gauge" size="16"></i> Fast-Track Judgment Engine</h4>
+                            <p>Eliminating judicial backlogs and endless litigation waiting times through optimization frameworks:</p>
+                            <ul>
+                                <li><i data-lucide="gavel" size="14"></i> <strong>Dedicated Corruption & Abuse Benches:</strong> Specialized non-diverted fast-track e-courts engineered solely for severe cases of public corruption and crimes against women or children.</li>
+                                <li><i data-lucide="calendar" size="14"></i> <strong>Statutory Timeline Locks:</strong> Introducing structural limits requiring primary evidence processing and judgment deployment to wrap up within defined constraints post-FIR under due legal procedure.</li>
+                                <li><i data-lucide="folder-kanban" size="14"></i> <strong>Digital Case Management Workflow:</strong> Complete paperless workflow integration allowing cloud-based submission of forensics, automated reminders for case files, and public tracking indices.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4><i data-lucide="radar" size="16"></i> Modernized Crime Control & Analytics</h4>
+                            <p>Replacing archaic policing techniques with modern forensic tools and digital accountability systems:</p>
+                            <ul>
+                                <li><i data-lucide="video" size="14"></i> <strong>Mandatory Patrol Body-Cameras:</strong> Continuous, tampered-proof live camera logging for field interactions to ensure complete transparency and verify evidence collections.</li>
+                                <li><i data-lucide="database" size="14"></i> <strong>AI Criminal Analytics & Pattern Tracking:</strong> Using predictive location mapping to intelligently deploy active security patrols in historically vulnerable urban hotspots without profiling bias.</li>
+                                <li><i data-lucide="file-audio" size="14"></i> <strong>Blockchain-Backed Evidence Safekeeping:</strong> Immediate cryptographic digitization of physical evidence and logs to prevent file modifications, corruption, or destruction during active investigations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap">
+            <h2 class="section-title"><i data-lucide="calendar" class="accent-text"></i> Structural Strategic Phased Roadmap</h2>
+            <div class="timeline-container">
+                
+                <div class="timeline-block left-block">
+                    <div class="timeline-box">
+                        <h3><i data-lucide="layers" class="accent-text"></i> Phase 1 — 2026</h3>
+                        <p>Initial party foundational configuration setup, validation of the National Policy Council, core digital infrastructure deployment, and membership verification algorithms.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-block right-block">
+                    <div class="timeline-box">
+                        <h3><i data-lucide="map-pin" class="accent-text"></i> Phase 2 — 2026–2027</h3>
+                        <p>District-level deployment, intensive administrative and policy workshops, setup of preliminary transparency data portals, and structural database mapping of localized issues.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-block left-block">
+                    <div class="timeline-box">
+                        <h3><i data-lucide="git-pull-request" class="accent-text"></i> Phase 3 — 2027–2028</h3>
+                        <p>State-level coordination networks, initialization of specialized structural ministry expert matrices, and public open collaborative manifesto compilation tracks.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-block right-block">
+                    <div class="timeline-box">
+                        <h3><i data-lucide="award" class="accent-text"></i> Phase 4 — 2028–2029</h3>
+                        <p>National candidate evaluations, verification processing loops, interactive online national candidate debates, complete technical blueprint releases, and final 2029 election metrics.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-block left-block">
+                    <div class="timeline-box">
+                        <h3><i data-lucide="rocket" class="accent-text"></i> Phase 5 — Governance Proof</h3>
+                        <p><strong>First 100 Days Metrics:</strong> Immediate activation of central operational dashboards, instantaneous deployment of centralized verification tests, and independent audits targeting ministry portfolios.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="action-banner">
+            <h2>Participate in the Governance Evolution</h2>
+            <p>Our blueprint maps dynamic technical parameters. Share your critical architectural assessments, functional recommendations, or strategic inputs directly with our policy team via our centralized database platform.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSca1OAUwVfZ8pTTO5G-rKCbQ1xZPQuFXxq3FQjthZ6AZJ6nLw/viewform?usp=publish-editor" target="_blank" class="btn">
+                Provide Manifesto Feedback <i data-lucide="arrow-up-right" size="16"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <div class="footer-logo">COCKROACH JANTA PARTY (CJP)</div>
+            <p style="max-width: 850px; margin: 0 auto 2rem auto; color: var(--text-muted); font-size: 0.85rem;">
+                <strong>Final Foundational Axiom:</strong> Political power must never transition into permanent holdings for dynastic inheritance chains, corporate capture groups, dark financing networks, or individual personality cult configurations. Governance assets remain permanently accountable to citizens, constitutional systems, and verifiable public welfare indices.
+            </p>
+            <div style="opacity: 0.4; font-size: 0.75rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+                &copy; 2026 Cockroach Janta Party. Managed in strict alignment with the Constitution of India and sovereign democratic processes.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize interactive SVG lucide icons
+        lucide.createIcons();
+    </script>
 </body>
 </html>
